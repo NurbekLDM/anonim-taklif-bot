@@ -10,6 +10,9 @@ class FakeBot:
     async def delete_message(self, chat_id, message_id):
         self.deleted.append((chat_id, message_id))
 
+    async def delete_messages(self, chat_id, message_ids):
+        self.deleted.extend((chat_id, m) for m in message_ids)
+
 
 def test_accepted_message_deleted_after_delay():
     async def scenario():

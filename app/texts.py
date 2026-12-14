@@ -66,13 +66,13 @@ NOT_MEMBER = "Siz bu guruh a'zosi emassiz, shuning uchun taklif yubora olmaysiz.
 LIMIT_REACHED = "Bugun uchun taklif limiti tugadi. Ertaga yana yozishingiz mumkin 🙂"
 ONLY_TEXT = "Hozircha faqat matnli taklif qabul qilinadi. Matn ko'rinishida yozing."
 PRESS_BUTTON = "Yuqoridagi xabarda «Yuborish» yoki «Bekor qilish» tugmasini bosing."
-CANCELLED = "❌ Bekor qilindi. Matn o'chirildi."
+CANCELLED = "❌ Bekor qilindi. Matn o'chirildi, bu xabar ham 10 soniyadan keyin o'chadi."
 NOTHING_TO_CANCEL = "Bekor qiladigan narsa yo'q."
 SESSION_EXPIRED = "Sessiya eskirdi. Guruhdagi havolani qayta bosing."
 ACCEPTED = (
     "✅ Taklifingiz qabul qilindi.\n\n"
     "U keyingi 1–2 kun ichida tasodifiy vaqtda guruhga chiqadi. "
-    "Siz yozgan xabar bu chatdan o'chirildi, bu xabar ham 10 soniyadan keyin o'chadi."
+    "Chatdagi barcha xabarlar o'chirildi, bu xabar ham 10 soniyadan keyin o'chadi."
 )
 BTN_SEND = "✅ Yuborish"
 BTN_CANCEL = "❌ Bekor qilish"
