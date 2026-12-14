@@ -6,6 +6,8 @@ FSM holati (qoralama matn) MemoryStorage'da turadi — diskka tushmaydi.
 """
 from __future__ import annotations
 
+import asyncio
+
 from aiogram import Bot, F, Router
 from aiogram.exceptions import TelegramAPIError
 from aiogram.filters import Command, CommandObject, CommandStart
@@ -44,6 +46,20 @@ async def _safe_delete(bot: Bot, chat_id: int, message_id: int | None) -> None:
             await bot.delete_message(chat_id, message_id)
         except TelegramAPIError:
             pass
+
+
+ACCEPTED_TTL_SEC = 10
+_background: set[asyncio.Task] = set()   # task'lar GC tomonidan yo'qolib qolmasligi uchun
+
+
+def _delete_later(bot: Bot, chat_id: int, message_id: int, delay: float) -> None:
+    async def _job() -> None:
+        await asyncio.sleep(delay)
+        await _safe_delete(bot, chat_id, message_id)
+
+    task = asyncio.create_task(_job())
+    _background.add(task)
+    task.add_done_callback(_background.discard)
 
 
 @router.message(CommandStart(deep_link=True))
@@ -166,6 +182,8 @@ async def send_btn(cb: CallbackQuery, state: FSMContext, bot: Bot,
         await cb.message.edit_text(T.ACCEPTED)
     except TelegramAPIError:
         pass
+    # Tasdiq xabari ham 10 soniyadan keyin o'chadi — chatda hech narsa qolmaydi.
+    _delete_later(bot, cb.message.chat.id, cb.message.message_id, ACCEPTED_TTL_SEC)
     await cb.answer()
 
 

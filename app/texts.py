@@ -72,7 +72,7 @@ SESSION_EXPIRED = "Sessiya eskirdi. Guruhdagi havolani qayta bosing."
 ACCEPTED = (
     "✅ Taklifingiz qabul qilindi.\n\n"
     "U keyingi 1–2 kun ichida tasodifiy vaqtda guruhga chiqadi. "
-    "Siz yozgan xabar bu chatdan o'chirildi."
+    "Siz yozgan xabar bu chatdan o'chirildi, bu xabar ham 10 soniyadan keyin o'chadi."
 )
 BTN_SEND = "✅ Yuborish"
 BTN_CANCEL = "❌ Bekor qilish"
